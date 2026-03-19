@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening Human Behavior: 3D Human Pose Estimation with Acoustic Signals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="venue-badge">CVPR 2023</div>
+            <p class="tagline"><i class="fas fa-assistive-listening-systems"></i> Can we <em>listen</em> to human poses?</p>
+            <h1 class="title">
+                <span class="model-name">Listening Human Behavior</span>:
+                3D Human Pose Estimation with Acoustic Signals
+            </h1>
+            <h2 class="subtitle">Estimating 3D human poses from low-level acoustic signals using a single pair of microphones and loudspeakers</h2>
+
+            <!-- Authors -->
+            <div class="authors">
+                <span class="author"><a href="https://yutoshibata07.github.io/YutoShibata/" target="_blank">Yuto Shibata</a><sup>1</sup></span>
+                <span class="author"><a href="#">Yutaka Kawashima</a><sup>1</sup></span>
+                <span class="author"><a href="https://marikoisogawa.github.io/" target="_blank">Mariko Isogawa</a><sup>1,2</sup></span>
+                <span class="author"><a href="#">Go Irie</a><sup>3</sup></span>
+                <span class="author"><a href="#">Akisato Kimura</a><sup>4</sup></span>
+                <span class="author"><a href="https://aoki-medialab.jp/aokiyoshimitsu-en/" target="_blank">Yoshimitsu Aoki</a><sup>1</sup></span>
+            </div>
+
+            <!-- Affiliations -->
+            <div class="affiliations">
+                <span class="affiliation"><sup>1</sup>Keio University</span>
+                <span class="affiliation"><sup>2</sup>JST Presto</span>
+                <span class="affiliation"><sup>3</sup>Tokyo University of Science</span>
+                <span class="affiliation"><sup>4</sup>NTT Corporation</span>
+            </div>
+
+            <!-- Links -->
+            <div class="links">
+                <a href="static/Shibata_Listening_Human_Behavior_3D_Human_Pose_Estimation_With_Acoustic_Signals_CVPR_2023_paper.pdf" class="btn"><i class="fas fa-file-pdf"></i> Paper</a>
+                <a href="https://github.com/YutoShibata07/AcousticPose_Public" class="btn" target="_blank"><i class="fab fa-github"></i> Code</a>
+                <a href="#dataset" class="btn"><i class="fas fa-database"></i> AcousticPose3D Dataset</a>
+                <a href="#video" class="btn btn-primary"><i class="fas fa-video"></i> Video</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Video Section -->
+    <section id="video" class="section video-section">
+        <div class="container">
+            <div class="video-wrapper">
+                <video controls autoplay muted loop playsinline>
+                    <source src="static/videos/demo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaser -->
+    <section class="section teaser-section">
+        <div class="container">
+            <img src="static/images/teaser.png" alt="AcousticPose Teaser" class="teaser-image">
+            <p class="caption">
+                <strong>Listening Human Behavior.</strong> We propose 3D human pose estimation given only low-level acoustic signals with a single pair of microphones and loudspeakers. Given an audio feature frame, our method estimates 3D human pose sequences.
+            </p>
+        </div>
+    </section>
+
+    <!-- Abstract -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Abstract</h2>
+            <div class="abstract">
+                <p>
+                    Given only acoustic signals without any high-level information, such as voices or sounds of scenes/actions, how much can we infer about the behavior of humans?
+                </p>
+                <p>
+                    Unlike existing methods, which suffer from privacy issues because they use signals that include human speech or the sounds of specific actions, we explore how <strong>low-level acoustic signals</strong> can provide enough clues to estimate 3D human poses by active acoustic sensing with a single pair of microphones and loudspeakers.
+                </p>
+                <p>
+                    This is a challenging task since sound is much more diffractive than other signals and therefore covers up the shape of objects in a scene. Accordingly, we introduce a framework that encodes multichannel audio features into 3D human poses. Aiming to capture subtle sound changes to reveal detailed pose information, we explicitly extract <strong>phase features</strong> from the acoustic signals together with typical spectrum features and feed them into our human pose estimation network.
+                </p>
+                <p>
+                    Also, we show that reflected or diffracted sounds are easily influenced by subjects' physique differences (e.g., height and muscularity), which deteriorates prediction accuracy. We reduce these gaps by using a <strong>subject discriminator</strong> to improve accuracy. Our experiments suggest that with the use of only low-dimensional acoustic information, our method outperforms baseline methods.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Method -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Method</h2>
+            <div class="method-content">
+                <img src="static/images/framework.png" alt="Method Overview" class="method-image">
+                <p class="caption">
+                    <strong>Overview of our framework.</strong> We encode multichannel audio features (spectrum + phase) into 3D human poses using a CNN-based architecture with adversarial subject-invariant learning.
+                </p>
+
+                <div class="method-details">
+                    <div class="method-item">
+                        <h3><i class="fas fa-microphone-alt"></i> Active Acoustic Sensing</h3>
+                        <p>We use a minimal setup with a single pair of ambisonics microphone and loudspeakers to actively sense the environment using time-stretched pulse (TSP) signals.</p>
+                    </div>
+                    <div class="method-item">
+                        <h3><i class="fas fa-wave-square"></i> Phase Feature Extraction</h3>
+                        <p>We explicitly extract phase features representing the time difference of arrival (TDOA), capturing subtle shifts caused by human body occlusion of acoustic signals.</p>
+                    </div>
+                    <div class="method-item">
+                        <h3><i class="fas fa-network-wired"></i> CNN-based Pose Estimation</h3>
+                        <p>Our 1D convolutional neural network learns non-linear mappings from multichannel audio features to 3D body joint locations.</p>
+                    </div>
+                    <div class="method-item">
+                        <h3><i class="fas fa-shield-alt"></i> Subject-Invariant Learning</h3>
+                        <p>We apply adversarial learning with a subject discriminator to create physique-invariant features, reducing over-fitting to individual subjects' physical characteristics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Results</h2>
+
+            <!-- Environments -->
+            <div class="result-block">
+                <h3>Recording Environments</h3>
+                <img src="static/images/environments.png" alt="Recording Environments" class="result-image img-wide">
+                <p class="caption">
+                    We record data in two environments: (i) an anechoic room with minimal reverberation and (ii) a classroom with significant ambient noise, to evaluate robustness.
+                </p>
+            </div>
+
+            <!-- Features -->
+            <div class="result-block">
+                <h3>Audio Features</h3>
+                <img src="static/images/features.png" alt="Audio Features" class="result-image img-wide">
+                <p class="caption">
+                    Visualization of the extracted acoustic features. Phase features capture subtle time-of-arrival differences caused by human body reflections and diffractions.
+                </p>
+            </div>
+
+            <!-- Qualitative Results -->
+            <div class="result-block">
+                <h3>Qualitative Results</h3>
+                <img src="static/images/qualitative0.png" alt="Qualitative Results" class="result-image img-wide">
+                <p class="caption">
+                    Qualitative comparison of predicted 3D poses. Our method accurately captures human poses from acoustic signals alone.
+                </p>
+            </div>
+
+            <div class="result-block">
+                <img src="static/images/qualitative1.png" alt="More Qualitative Results" class="result-image img-wide">
+                <p class="caption">
+                    Additional qualitative results demonstrating the effectiveness of our acoustic-based pose estimation across different actions.
+                </p>
+            </div>
+
+            <!-- Dark Room Results -->
+            <div class="result-block">
+                <h3>Pose Estimation in the Dark</h3>
+                <img src="static/images/dark_room.png" alt="Dark Room Results" class="result-image img-wide">
+                <p class="caption">
+                    <strong>Pose estimation in a completely dark room.</strong> The top row shows RGB images where almost nothing is visible. Despite the absence of any visual information, our acoustic-based method (bottom, blue) successfully estimates 3D human poses that closely match the ground truth (middle, red). This demonstrates a key advantage of acoustic sensing: it works regardless of lighting conditions.
+                </p>
+            </div>
+
+            <!-- Subject Invariance -->
+            <div class="result-block">
+                <h3>Subject-Invariant Features</h3>
+                <img src="static/images/hidden_activation.png" alt="Subject Invariant Features" class="result-image img-wide">
+                <p class="caption">
+                    <strong>The intermediate outputs of three subjects.</strong> Samples from three different subjects (2 males, 1 female) were dimensionally reduced into 2D. Without any subject discriminator (left) and with <em>L<sub>d</sub></em> (middle), large differences among subjects are visible. These differences are successfully removed with our proposed <em>L<sub>std</sub></em> (right).
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Contributions -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Key Contributions</h2>
+            <div class="contributions">
+                <div class="contribution-item">
+                    <div class="contribution-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>New Task</h3>
+                    <p>We are the first to tackle 3D human pose estimation given only low-level acoustic signals, without any high-level semantic information such as speech or action sounds.</p>
+                </div>
+                <div class="contribution-item">
+                    <div class="contribution-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Novel Framework</h3>
+                    <p>We propose a CNN-based framework with explicit phase feature extraction and adversarial subject-invariant learning for robust acoustic-based pose estimation.</p>
+                </div>
+                <div class="contribution-item">
+                    <div class="contribution-icon"><i class="fas fa-database"></i></div>
+                    <h3>New Dataset</h3>
+                    <p>We create <strong>AcousticPose3D</strong>, a new dataset recorded in both anechoic and noisy environments with synchronized motion capture data, enabling future research in acoustic human sensing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dataset -->
+    <section id="dataset" class="section">
+        <div class="container">
+            <h2 class="section-title">Dataset: AcousticPose3D</h2>
+            <p class="dataset-description">
+                We release <strong>AcousticPose3D</strong>, a dataset recorded in both anechoic and noisy environments with synchronized acoustic signals and motion capture data. The dataset consists of the following three components:
+            </p>
+            <div class="dataset-grid">
+                <a href="https://drive.google.com/file/d/1xFjwO1vX_KoTrEJoPRcXiYY-Z2Lx6EYO/view?usp=sharing" class="dataset-card" target="_blank">
+                    <div class="dataset-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>Sensing Sounds</h3>
+                    <p>Raw acoustic signals captured by microphones in anechoic and classroom environments.</p>
+                    <span class="dataset-download"><i class="fas fa-download"></i> Download</span>
+                </a>
+                <a href="https://drive.google.com/file/d/1mYQcKySbFBLQ1nNcTaCTQxUYR7wqNR2a/view?usp=sharing" class="dataset-card" target="_blank">
+                    <div class="dataset-icon"><i class="fas fa-walking"></i></div>
+                    <h3>Human Motions</h3>
+                    <p>3D human motion data captured by a motion capture system, synchronized with acoustic signals.</p>
+                    <span class="dataset-download"><i class="fas fa-download"></i> Download</span>
+                </a>
+                <a href="https://drive.google.com/file/d/1CJcnLXpP5SjEoF84SztFFF9iqnSno6og/view?usp=sharing" class="dataset-card" target="_blank">
+                    <div class="dataset-icon"><i class="fas fa-tags"></i></div>
+                    <h3>Annotations</h3>
+                    <p>Joint annotations and metadata for training and evaluation of pose estimation models.</p>
+                    <span class="dataset-download"><i class="fas fa-download"></i> Download</span>
+                </a>
+            </div>
+            <p class="dataset-notice">
+                <i class="fas fa-info-circle"></i>
+                Due to a collaborative research agreement with our research partner, the dataset captured in the Anechoic chamber room cannot be made publicly available.
+            </p>
+        </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">BibTeX</h2>
+            <div class="bibtex-wrapper">
+                <button class="copy-btn" onclick="copyBibtex()"><i class="fas fa-copy"></i> Copy</button>
+                <pre class="bibtex"><code>@inproceedings{shibata2023listening,
+    title={Listening Human Behavior: 3D Human Pose Estimation
+           with Acoustic Signals},
+    author={Shibata, Yuto and Kawashima, Yutaka and Isogawa, Mariko
+            and Irie, Go and Kimura, Akisato and Aoki, Yoshimitsu},
+    booktitle={Proceedings of the IEEE/CVF Conference on
+               Computer Vision and Pattern Recognition (CVPR)},
+    year={2023}
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Template inspired by <a href="https://nerfies.github.io/" target="_blank">Nerfies</a> and <a href="https://yutoshibata07.github.io/AssistMimic-projectpage/" target="_blank">AssistMimic</a>.</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyBibtex() {
+            const bibtex = document.querySelector('.bibtex code').innerText;
+            navigator.clipboard.writeText(bibtex).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
